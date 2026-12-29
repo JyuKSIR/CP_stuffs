@@ -1,40 +1,32 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
+using ll = long long;
 
-int main(){
+const int N = 1e5 + 7;
+int n, a[N], dp[N];
 
-    int n; cin >> n;
-    int ar[n], lewra[n];
+int f(int x) { // xth pos e ashte koto khoroch hoise
+  if (x == n - 1) {
+    return 0; // base case
+  }
+  auto &ans = dp[x]; // memoization
+  if (~ans) return ans;
+  //cout << x << '\n';
+  ans = INT_MAX;
+  if (x + 1 <= n - 1) {
+    ans = min(ans, abs(a[x] - a[x + 1]) + f(x + 1)); // transition
+  }
+  if (x + 2 <= n - 1) {
+    ans = min(ans, abs(a[x] - a[x + 2]) + f(x + 2)); // transition
+  }
+  return ans;
+}
 
-    memset(lewra,-1,sizeof(lewra));
-
-    for(int i=0; i<n; i++){
-        cin >> ar[i];
-    }
-    
-    function<int(int)> frog = [&](int i){
-
-        if(i == 0) return lewra[i] = 0;
-
-        if(lewra[i] != -1) return lewra[i];
-
-        int cost = INT_MAX;
-
-        cost = min(cost, frog(i-1) + abs(ar[i]-ar[i-1]));
-
-        if(i > 1) cost = min(cost, frog(i-2) + abs(ar[i]-ar[i-2]));
-
-        return lewra[i] = cost;
-
-    };
-
-    frog(n-1);
-
-    // for(int i=0; i<n; i++){
-    //     cout << lewra[i] << " ";
-    // }
-
-    cout << lewra[n-1] << "\n";
-
-  return 0;
+signed main() {
+  ios::sync_with_stdio(0), cin.tie(0);
+  
+  memset(dp, -1, sizeof(dp));
+  cin >> n;
+  for (int i = 0; i < n; i++) cin >> a[i];
+  cout << f(0);
 }
